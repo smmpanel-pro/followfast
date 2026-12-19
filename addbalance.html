@@ -17,22 +17,31 @@
     .brand-title { color: #00ff66; font-size: 32px; font-weight: 800; letter-spacing: 1px; margin-bottom: 25px; }
     .sub-title { font-size: 18px; color: #e0e0e0; margin-bottom: 8px; }
     .min-deposit { font-size: 26px; font-weight: bold; margin: 0 0 10px; }
-    .gpay-trigger {
-      display: inline-block;
-      margin: 4px 0 14px;
-      font-size: 17px;
-      font-weight: 800;
+
+    /* Bangla + English GPay QR Button */
+    .gpay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(90deg, rgba(255,0,85,0.22), rgba(0,204,255,0.22), rgba(0,255,136,0.22));
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
-      background: linear-gradient(90deg, #ff0055, #ffcc00, #00ff88, #00ccff, #aa00ff, #ff0055);
-      background-size: 300% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: gpayColor 3s linear infinite;
     }
-    @keyframes gpayColor {
-      0% { background-position: 0% center; }
-      100% { background-position: 300% center; }
+    .gpay-badge {
+      background: #00ff66;
+      color: #0b0e14;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
     }
+
     .scan-text { font-size: 16px; color: #cccccc; margin-bottom: 20px; }
     .qr-container { margin: 20px 0; background: #ffffff; padding: 8px; border-radius: 12px; display: inline-block; }
     .qr-image { width: 240px; max-height: 300px; border-radius: 6px; object-fit: contain; display: block; }
@@ -49,6 +58,7 @@
       text-decoration: none; display: block; margin-bottom: 12px;
     }
     #error-msg { color: #ff4d4d; font-size: 14px; font-weight: bold; margin-bottom: 12px; display: none; }
+
     .gpay-modal {
       display: none; position: fixed; z-index: 9999; inset: 0;
       background: rgba(0,0,0,0.85); justify-content: center; align-items: center; padding: 16px;
@@ -66,7 +76,10 @@
     <div class="sub-title">Add Balance</div>
     <div class="min-deposit">Minimum Deposit: ₹40</div>
 
-    <div class="gpay-trigger" onclick="openGpay()">Only Google Pay Payment QR ⏩</div>
+    <button type="button" class="gpay-btn" onclick="openGpay()">
+      <span>GPay QR দেখতে এখানে চাপুন</span>
+      <span class="gpay-badge">Open QR ↗</span>
+    </button>
 
     <div class="scan-text">Scan QR Code & Pay</div>
     <div class="qr-container">
