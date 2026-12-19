@@ -13,28 +13,10 @@
       color: #ffffff;
       text-align: center;
     }
-    .container {
-      max-width: 360px;
-      margin: 0 auto;
-    }
-    .brand-title {
-      color: #00ff66;
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin-bottom: 25px;
-    }
-    .sub-title {
-      font-size: 18px;
-      color: #e0e0e0;
-      margin-bottom: 8px;
-    }
-    .min-deposit {
-      font-size: 26px;
-      font-weight: bold;
-      margin-top: 0;
-      margin-bottom: 10px;
-    }
+    .container { max-width: 360px; margin: 0 auto; }
+    .brand-title { color: #00ff66; font-size: 32px; font-weight: 800; letter-spacing: 1px; margin-bottom: 25px; }
+    .sub-title { font-size: 18px; color: #e0e0e0; margin-bottom: 8px; }
+    .min-deposit { font-size: 26px; font-weight: bold; margin: 0 0 10px; }
     .gpay-trigger {
       display: inline-block;
       margin: 4px 0 14px;
@@ -46,130 +28,87 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       animation: gpayColor 3s linear infinite;
-      user-select: none;
-    }
-    .gpay-arrow {
-      -webkit-text-fill-color: initial;
-      font-size: 14px;
-      display: inline-block;
-      animation: gpayArrow 1s ease-in-out infinite alternate;
     }
     @keyframes gpayColor {
       0% { background-position: 0% center; }
       100% { background-position: 300% center; }
     }
-    @keyframes gpayArrow {
-      from { transform: translateX(0); }
-      to { transform: translateX(4px); }
-    }
-    .gpay-modal {
-      display: none;
-      position: fixed;
-      z-index: 9999;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-    }
-    .gpay-modal-content {
-      background: #ffffff;
-      color: #000000;
-      padding: 20px;
-      border-radius: 16px;
-      text-align: center;
-      position: relative;
-      width: 100%;
-      max-width: 300px;
-      box-sizing: border-box;
-    }
-    .gpay-close {
-      position: absolute;
-      top: 6px;
-      right: 14px;
-      font-size: 28px;
-      font-weight: bold;
-      color: #000000;
-      cursor: pointer;
-      line-height: 1;
-    }
-    .gpay-qr-img {
-      width: 100%;
-      max-width: 250px;
-      height: auto;
-      border-radius: 10px;
-      display: block;
-      margin: 0 auto;
-    }
-    .scan-text {
-      font-size: 16px;
-      color: #cccccc;
-      margin-bottom: 20px;
-    }
-    .qr-container {
-      margin: 20px 0;
-      background: #ffffff;
-      padding: 8px;
-      border-radius: 12px;
-      display: inline-block;
-    }
-    .qr-image {
-      width: 240px;
-      height: auto;
-      max-height: 300px;
-      border-radius: 6px;
-      object-fit: contain;
-      display: block;
-    }
+    .scan-text { font-size: 16px; color: #cccccc; margin-bottom: 20px; }
+    .qr-container { margin: 20px 0; background: #ffffff; padding: 8px; border-radius: 12px; display: inline-block; }
+    .qr-image { width: 240px; max-height: 300px; border-radius: 6px; object-fit: contain; display: block; }
     .input-box {
-      width: 100%;
-      padding: 12px 15px;
-      margin-bottom: 12px;
-      border: 1px solid #ffffff;
-      border-radius: 4px;
-      background: transparent;
-      color: #ffffff;
-      box-sizing: border-box;
-      font-size: 15px;
-      outline: none;
+      width: 100%; padding: 12px 15px; margin-bottom: 12px;
+      border: 1px solid #ffffff; border-radius: 4px; background: transparent;
+      color: #ffffff; box-sizing: border-box; font-size: 15px; outline: none;
     }
-    .input-box::placeholder {
-      color: #aaaaaa;
-    }
+    .input-box::placeholder { color: #aaaaaa; }
     .btn {
-      width: 100%;
-      padding: 10px;
-      border: none;
-      border-radius: 4px;
-      background-color: #ffffff;
-      color: #000000;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-      box-sizing: border-box;
-      text-decoration: none;
-      display: block;
-      margin-bottom: 12px;
+      width: 100%; padding: 10px; border: none; border-radius: 4px;
+      background-color: #ffffff; color: #000000; font-weight: bold;
+      font-size: 15px; cursor: pointer; box-sizing: border-box;
+      text-decoration: none; display: block; margin-bottom: 12px;
     }
-    #error-msg {
-      color: #ff4d4d;
-      font-size: 14px;
-      font-weight: bold;
-      margin-bottom: 12px;
-      display: none;
+    #error-msg { color: #ff4d4d; font-size: 14px; font-weight: bold; margin-bottom: 12px; display: none; }
+    .gpay-modal {
+      display: none; position: fixed; z-index: 9999; inset: 0;
+      background: rgba(0,0,0,0.85); justify-content: center; align-items: center; padding: 16px;
     }
+    .gpay-box {
+      background: #ffffff; color: #000000; padding: 20px; border-radius: 14px;
+      width: 100%; max-width: 290px; position: relative; box-sizing: border-box;
+    }
+    .gpay-close { position: absolute; top: 6px; right: 12px; font-size: 26px; font-weight: bold; cursor: pointer; }
   </style>
 </head>
 <body>
-
   <div class="container">
     <div class="brand-title">FOLLOW FAST</div>
     <div class="sub-title">Add Balance</div>
     <div class="min-deposit">Minimum Deposit: ₹40</div>
 
-    <!-- Multicolor Live Text -->
-    <div class="gpay-trigger" onclick="toggleGpayQR()">
-      Only Google Pay Payment QR <span class="gpay-arrow">⏩</span>
+    <div class="gpay-trigger" onclick="openGpay()">Only Google Pay Payment QR ⏩</div>
+
+    <div class="scan-text">Scan QR Code & Pay</div>
+    <div class="qr-container">
+      <img src="Picsart_26-10-29_11-45-42-102.jpg" alt="QR Code" class="qr-image">
     </div>
 
-    <!--
+    <input type="number" id="amountInput" placeholder="Enter Amount" class="input-box">
+    <input type="text" id="utrInput" placeholder="Enter UTR / Transaction ID" class="input-box">
+    <div id="error-msg"></div>
+
+    <button type="button" class="btn" onclick="processPayment()">Submit Payment</button>
+    <a href="dashboard.html" class="btn">Back to Dashboard</a>
+  </div>
+
+  <div id="gpayModal" class="gpay-modal" onclick="closeGpay()">
+    <div class="gpay-box" onclick="event.stopPropagation()">
+      <span class="gpay-close" onclick="closeGpay()">&times;</span>
+      <h3 style="margin:0 0 10px;">Google Pay QR</h3>
+      <img src="./IMG-20261202-WA0052.jpg" alt="Google Pay QR" style="width:100%;border-radius:8px;display:block;">
+    </div>
+  </div>
+
+  <script>
+    function openGpay() { document.getElementById("gpayModal").style.display = "flex"; }
+    function closeGpay() { document.getElementById("gpayModal").style.display = "none"; }
+    function processPayment() {
+      const amount = document.getElementById('amountInput').value.trim();
+      const utr = document.getElementById('utrInput').value.trim();
+      const errorMsg = document.getElementById('error-msg');
+      if (!amount || amount < 40) {
+        errorMsg.innerText = "Please enter a valid amount (Minimum ₹40).";
+        errorMsg.style.display = "block";
+        return;
+      }
+      if (!utr) {
+        errorMsg.innerText = "Please enter UTR / Transaction ID.";
+        errorMsg.style.display = "block";
+        return;
+      }
+      errorMsg.innerText = "Wrong Transaction ID or Payment Not Received!";
+      errorMsg.style.display = "block";
+    }
+  </script>
+</body>
+</html>
