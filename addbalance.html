@@ -33,7 +33,73 @@
       font-size: 26px;
       font-weight: bold;
       margin-top: 0;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+    .gpay-trigger {
+      display: inline-block;
+      margin: 4px 0 14px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff0055, #ffcc00, #00ff88, #00ccff, #aa00ff, #ff0055);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gpayColor 3s linear infinite;
+      user-select: none;
+    }
+    .gpay-arrow {
+      -webkit-text-fill-color: initial;
+      font-size: 14px;
+      display: inline-block;
+      animation: gpayArrow 1s ease-in-out infinite alternate;
+    }
+    @keyframes gpayColor {
+      0% { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+    @keyframes gpayArrow {
+      from { transform: translateX(0); }
+      to { transform: translateX(4px); }
+    }
+    .gpay-modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .gpay-modal-content {
+      background: #ffffff;
+      color: #000000;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      box-sizing: border-box;
+    }
+    .gpay-close {
+      position: absolute;
+      top: 6px;
+      right: 14px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #000000;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .gpay-qr-img {
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
     }
     .scan-text {
       font-size: 16px;
@@ -100,47 +166,10 @@
     <div class="brand-title">FOLLOW FAST</div>
     <div class="sub-title">Add Balance</div>
     <div class="min-deposit">Minimum Deposit: ₹40</div>
-    <div class="scan-text">Scan QR Code & Pay</div>
 
-    <!-- Uploaded Image Name Linked Here -->
-    <div class="qr-container">
-      <img src="Picsart_26-10-29_11-45-42-102.jpg" alt="QR Code" class="qr-image">
+    <!-- Multicolor Live Text -->
+    <div class="gpay-trigger" onclick="toggleGpayQR()">
+      Only Google Pay Payment QR <span class="gpay-arrow">⏩</span>
     </div>
 
-    <!-- Form Inputs -->
-    <input type="number" id="amountInput" placeholder="Enter Amount" class="input-box">
-    <input type="text" id="utrInput" placeholder="Enter UTR / Transaction ID" class="input-box">
-
-    <!-- Red Error Message Show Box -->
-    <div id="error-msg"></div>
-
-    <!-- Action Buttons -->
-    <button type="button" class="btn" onclick="processPayment()">Submit Payment</button>
-    <a href="dashboard.html" class="btn">Back to Dashboard</a>
-  </div>
-
-  <script>
-    function processPayment() {
-      const amount = document.getElementById('amountInput').value.trim();
-      const utr = document.getElementById('utrInput').value.trim();
-      const errorMsg = document.getElementById('error-msg');
-
-      if (!amount || amount < 40) {
-        errorMsg.innerText = "Please enter a valid amount (Minimum ₹40).";
-        errorMsg.style.display = "block";
-        return;
-      }
-
-      if (!utr) {
-        errorMsg.innerText = "Please enter UTR / Transaction ID.";
-        errorMsg.style.display = "block";
-        return;
-      }
-
-      errorMsg.innerText = "Wrong Transaction ID or Payment Not Received!";
-      errorMsg.style.display = "block";
-    }
-  </script>
-
-</body>
-</html>
+    <!--
